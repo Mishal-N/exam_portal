@@ -1,6 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { authenticateStudent } from '@/app/lib/actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,7 +12,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import Link from 'next/link';
 
 export function StudentLoginForm() {
-  const [state, dispatch] = useFormState(authenticateStudent, undefined);
+  const [state, dispatch] = useActionState(authenticateStudent, undefined);
 
   return (
     <Card className="w-full rounded-xl shadow-2xl glass-card">
