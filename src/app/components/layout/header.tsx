@@ -2,7 +2,9 @@
 
 import { Logo } from './logo';
 import Link from 'next/link';
-import { LogoutButton } from '../auth/logout-button';
+import { logout } from '@/app/lib/actions';
+import { Button } from '@/components/ui/button';
+import { LogOut } from 'lucide-react';
 
 export function Header() {
   return (
@@ -12,7 +14,12 @@ export function Header() {
           <Logo className="!flex-row gap-2" />
         </Link>
         <div className="flex flex-1 items-center justify-end space-x-4">
-          <LogoutButton />
+          <form action={logout}>
+            <Button variant="ghost" size="sm" type="submit">
+              <LogOut className="mr-2 h-4 w-4" />
+              Logout
+            </Button>
+          </form>
         </div>
       </div>
     </header>
