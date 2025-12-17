@@ -41,25 +41,51 @@ const generateHallTicketPrompt = ai.definePrompt({
   name: 'generateHallTicketPrompt',
   input: {schema: GenerateHallTicketInputSchema},
   output: {schema: GenerateHallTicketOutputSchema},
-  prompt: `Generate a hall ticket for the following student:
+  prompt: `
+You are an AI assistant tasked with creating an official-looking examination hall ticket.
+Generate a well-formatted, professional hall ticket using the details provided. The output should be plain text, suitable for printing.
 
-College Name: {{{collegeName}}}
-College Logo: {{media url=collegeLogoDataUri}}
-Student Name: {{{studentName}}}
-Student ID: {{{studentId}}}
-Course Name: {{{courseName}}}
-Exam Name: {{{examName}}}
-Exam Date: {{{examDate}}}
-Exam Time: {{{examTime}}}
-Venue: {{{venue}}}
+================================================================================
+                            {{{collegeName}}}
+                   {{media url=collegeLogoDataUri}}
+                      **HALL TICKET - {{{examName}}}**
+================================================================================
 
-Important Instructions:
-1. Please bring your college ID card.
-2. Report to the venue 15 minutes before the exam time.
-3. No electronic devices are allowed inside the exam hall.
-4. Ensure all dues are cleared before the exam.
-5. Affix a passport size photograph at the designated space.
+Please verify the details below.
 
+**STUDENT INFORMATION**
+--------------------------------------------------------------------------------
+  - STUDENT NAME:   {{{studentName}}}
+  - STUDENT ID:     {{{studentId}}}
+  - COURSE:         {{{courseName}}}
+--------------------------------------------------------------------------------
+
+**EXAMINATION SCHEDULE**
+--------------------------------------------------------------------------------
+  - EXAM DATE:      {{{examDate}}}
+  - EXAM TIME:      {{{examTime}}}
+  - VENUE:          {{{venue}}}
+--------------------------------------------------------------------------------
+
+                                                [ Affix Passport Size ]
+                                                [   Photograph Here   ]
+                                                [ (Self-Attested)     ]
+
+
+                                                _________________________
+                                                  Controller of Exams
+
+**IMPORTANT INSTRUCTIONS FOR THE CANDIDATE**
+
+1.  Candidates must carry a printed copy of this hall ticket to the examination center.
+2.  Bring your valid college-issued ID card for verification.
+3.  Report to the examination venue at least 30 minutes before the scheduled start time.
+4.  No electronic devices, including mobile phones, smartwatches, or calculators (unless specified), are permitted inside the examination hall.
+5.  Read all instructions on the question paper carefully before you begin answering.
+6.  Ensure that your fee dues are cleared; otherwise, you may not be permitted to take the exam.
+7.  Do not write anything on the hall ticket except in the designated spaces.
+
+================================================================================
 `,
 });
 
