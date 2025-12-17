@@ -1,5 +1,3 @@
-'use server';
-
 import { studentStore } from '@/app/lib/data';
 import { notFound, redirect } from 'next/navigation';
 import { HallTicketDisplay } from '@/app/components/student/hall-ticket-display';
@@ -58,7 +56,7 @@ async function HallTicketGenerator({ studentId }: { studentId: string }) {
 }
 
 
-export default function HallTicketPage({
+export default async function HallTicketPage({
   params,
 }: {
   params: { studentId: string };
