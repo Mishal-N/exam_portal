@@ -5,6 +5,8 @@ import {
   flexRender,
   getCoreRowModel,
   useReactTable,
+  getSortedRowModel,
+  SortingState,
 } from '@tanstack/react-table';
 
 import {
@@ -15,7 +17,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Card } from '@/components/ui/card';
+import { useState } from 'react';
 
 interface StudentTableProps<TData, TValue> {
   columns: ColumnDef<TData, TValue>[];
@@ -26,14 +28,20 @@ export function StudentTable<TData, TValue>({
   columns,
   data,
 }: StudentTableProps<TData, TValue>) {
+  const [sorting, setSorting] = useState<SortingState>([]);
+  
   const table = useReactTable({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
+    onSortingChange: setSorting,
+    getSortedRowModel: getSortedRowModel(),
+    state: {
+      sorting,
+    },
   });
 
   return (
-    <Card className='shadow-lg'>
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -76,6 +84,5 @@ export function StudentTable<TData, TValue>({
           )}
         </TableBody>
       </Table>
-    </Card>
   );
 }

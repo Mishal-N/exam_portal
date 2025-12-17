@@ -22,6 +22,14 @@ export const columns: ColumnDef<Student>[] = [
     header: 'Course',
   },
   {
+    accessorKey: 'gpa',
+    header: () => <div className="text-right">GPA</div>,
+    cell: ({ row }) => {
+      const gpa = parseFloat(row.getValue('gpa'));
+      return <div className="text-right font-medium">{gpa.toFixed(2)}</div>;
+    },
+  },
+  {
     accessorKey: 'feeStatus',
     header: 'Fee Status',
      cell: ({ row }) => {
