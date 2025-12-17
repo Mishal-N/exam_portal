@@ -1,3 +1,5 @@
+'use client';
+
 import { logout } from '@/app/lib/actions';
 import { Button } from '@/components/ui/button';
 import { LogOut } from 'lucide-react';
