@@ -10,6 +10,7 @@ export const students: Student[] = [
     examTime: '10:00 AM - 01:00 PM',
     venue: 'Hall A, Main Building',
     feeStatus: 'Paid',
+    gpa: 8.5,
     password: 'password123',
   },
   {
@@ -21,6 +22,7 @@ export const students: Student[] = [
     examTime: '10:00 AM - 01:00 PM',
     venue: 'Hall B, Main Building',
     feeStatus: 'Unpaid',
+    gpa: 7.8,
     password: 'password123',
   },
   {
@@ -32,6 +34,7 @@ export const students: Student[] = [
     examTime: '10:00 AM - 01:00 PM',
     venue: 'Hall C, Main Building',
     feeStatus: 'Paid',
+    gpa: 9.1,
     password: 'password123',
   },
   {
@@ -43,6 +46,7 @@ export const students: Student[] = [
     examTime: '10:00 AM - 01:00 PM',
     venue: 'Hall D, Main Building',
     feeStatus: 'Unpaid',
+    gpa: 8.2,
     password: 'password123',
   },
 ];

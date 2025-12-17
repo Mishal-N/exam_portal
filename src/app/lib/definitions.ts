@@ -7,6 +7,7 @@ export type Student = {
   examTime: string;
   venue: string;
   feeStatus: 'Paid' | 'Unpaid';
+  gpa: number;
   password?: string;
 };
 

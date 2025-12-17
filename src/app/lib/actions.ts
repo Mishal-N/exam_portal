@@ -115,6 +115,7 @@ export async function updateFeeStatus(studentId: string, newStatus: 'Paid' | 'Un
     const updatedStudent = studentStore.updateFeeStatus(studentId, newStatus);
     if (updatedStudent) {
       revalidatePath('/admin/dashboard');
+      revalidatePath(`/student/dashboard/${studentId}`);
       return { success: true, message: 'Fee status updated successfully.' };
     }
     return { success: false, message: 'Student not found.' };
