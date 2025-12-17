@@ -1,3 +1,5 @@
+'use server';
+
 import { studentStore } from '@/app/lib/data';
 import { notFound, redirect } from 'next/navigation';
 import { HallTicketDisplay } from '@/app/components/student/hall-ticket-display';
@@ -8,10 +10,15 @@ import Link from 'next/link';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { Suspense } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
+import { cookies } from 'next/headers';
 
 async function imageToDataUri(url: string): Promise<string> {
   try {
-    const response = await fetch(url);
+    const response = await fetch(url, {
+      headers: {
+        Cookie: cookies().toString(),
+      },
+    });
     if (!response.ok) {
         throw new Error(`Failed to fetch image: ${response.statusText}`);
     }
