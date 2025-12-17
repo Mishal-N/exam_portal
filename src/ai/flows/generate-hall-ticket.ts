@@ -23,7 +23,7 @@ const GenerateHallTicketInputSchema = z.object({
   collegeLogoDataUri: z
     .string()
     .describe(
-      "The college logo as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+      "The college logo as a data URI. This is for context but should not be directly included in the text output."
     ),
 });
 export type GenerateHallTicketInput = z.infer<typeof GenerateHallTicketInputSchema>;
@@ -43,11 +43,10 @@ const generateHallTicketPrompt = ai.definePrompt({
   output: {schema: GenerateHallTicketOutputSchema},
   prompt: `
 You are an AI assistant tasked with creating an official-looking examination hall ticket.
-Generate a well-formatted, professional hall ticket using the details provided. The output should be plain text, suitable for printing.
+Generate a well-formatted, professional hall ticket using the details provided.
+The output should be plain text, suitable for printing. The college name and logo are already displayed elsewhere, so just generate the core ticket content.
 
 ================================================================================
-                            {{{collegeName}}}
-                   {{media url=collegeLogoDataUri}}
                       **HALL TICKET - {{{examName}}}**
 ================================================================================
 
